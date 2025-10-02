@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Snake Master NFT Staking</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+    }
+    .header {
+      background: #111;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+    }
+    .menu-icon {
+      cursor: pointer;
+      font-size: 24px;
+      margin-right: 15px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .banner {
+      width: 100%;
+      height: 200px;
+      background: url("https://ipfs.io/ipfs/bafybeiejdkgnx634gwsmqxlnxu3zjb633wudxscurlgfvantjdua3w66sa") no-repeat center center;
+      background-size: cover;
+    }
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+    .btn {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .btn-wallet {
+      background: #2a9d8f;
+      color: white;
+    }
+    .btn-claim {
+      background: #e9c46a;
+      color: black;
+    }
+    .btn-shop {
+      background: #264653;
+      color: white;
+    }
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #1b1b1b;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 999;
+    }
+    .sidebar a, .sidebar select {
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      color: #ddd;
+      display: block;
+      transition: 0.2s;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .sidebar a:hover, .sidebar select:hover {
+      background: #333;
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff;
+    }
+  </style>
+
+  <!-- Load wax.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@waxio/waxjs@1.0.2/dist/waxjs.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <span class="menu-icon" onclick="openSidebar()">☰</span>
+    <div class="title">Snake Master NFT</div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" onclick="closeSidebar()">×</span>
+    <a href="#" id="menu-stake">Staking NFT</a>
+    <a href="#" id="menu-unstake">Unstake NFT</a>
+    <a href="#claim" id="menu-claim">Claim Reward</a>
+    <a href="#" id="menu-inventory">Inventory</a>
+    <a href="https://neftyblocks.com/collection/packbadgesnk/drops" target="_blank" id="menu-shop">Shop</a>
+    
+    <!-- Dropdown Setting Bahasa -->
+    <label style="padding:12px 20px; color:#ddd;">Language:</label>
+    <select id="language-select" onchange="setLanguage(this.value)">
+      <option value="id">Indonesia</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h2 id="welcome-text">Selamat datang di Snake Master NFT Staking</h2>
+    <p id="collection-text">Koleksi: <b>packbadgesnk</b></p>
+
+    <!-- Tombol Login Wallet -->
+    <button id="login-wombat" class="btn btn-wallet">Login dengan Wombat</button>
+    <button id="login-cloud" class="btn btn-wallet">Login dengan Cloud Wallet</button>
+
+    <!-- Claim -->
+    <div id="claim">
+      <h3 id="reward-text">Reward Anda</h3>
+      <button class="btn btn-claim" id="btn-claim">Claim Reward</button>
+    </div>
+
+    <!-- Shop -->
+    <p>
+      <a href="https://neftyblocks.com/collection/packbadgesnk/drops" target="_blank">
+        <button class="btn btn-shop" id="btn-shop">Buka Shop</button>
+      </a>
+    </p>
+  </div>
+
+  <script>
+    // Sidebar
+    function openSidebar() {
+      document.getElementById("sidebar").style.width = "250px";
+    }
+    function closeSidebar() {
+      document.getElementById("sidebar").style.width = "0";
+    }
+
+    // Inisialisasi wax.js
+    let wax;
+    try {
+      wax = new waxjs.WaxJS({
+        rpcEndpoint: "https://wax.greymass.com"
+      });
+    } catch (e) {
+      console.error("waxjs gagal diinisialisasi:", e);
+    }
+
+    // Fungsi login
+    async function loginWallet(type) {
+      if (!wax) {
+        alert("wax.js belum terload!");
+        return;
+      }
+      try {
+        const account = await wax.login();
+        alert(`${type} login berhasil: ${account}`);
+        console.log(`${type} login berhasil:`, account);
+      } catch (err) {
+        console.error(`${type} login gagal:`, err);
+        alert(`${type} login gagal, coba lagi!`);
+      }
+    }
+
+    // Event listener
+    document.getElementById("login-wombat").addEventListener("click", () => loginWallet("Wombat"));
+    document.getElementById("login-cloud").addEventListener("click", () => loginWallet("Cloud Wallet"));
+
+    // Multi-bahasa
+    const texts = {
+      id: {
+        welcome: "Selamat datang di Snake Master NFT Staking",
+        collection: "Koleksi: <b>packbadgesnk</b>",
+        reward: "Reward Anda",
+        claim: "Claim Reward",
+        shop: "Buka Shop",
+        menuStake: "Staking NFT",
+        menuUnstake: "Unstake NFT",
+        menuClaim: "Claim Reward",
+        menuInventory: "Inventory",
+        menuShop: "Shop"
+      },
+      en: {
+        welcome: "Welcome to Snake Master NFT Staking",
+        collection: "Collection: <b>packbadgesnk</b>",
+        reward: "Your Rewards",
+        claim: "Claim Reward",
+        shop: "Open Shop",
+        menuStake: "Stake NFT",
+        menuUnstake: "Unstake NFT",
+        menuClaim: "Claim Reward",
+        menuInventory: "Inventory",
+        menuShop: "Shop"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById("welcome-text").innerHTML = texts[lang].welcome;
+      document.getElementById("collection-text").innerHTML = texts[lang].collection;
+      document.getElementById("reward-text").innerHTML = texts[lang].reward;
+      document.getElementById("btn-claim").innerText = texts[lang].claim;
+      document.getElementById("btn-shop").innerText = texts[lang].shop;
+      document.getElementById("menu-stake").innerText = texts[lang].menuStake;
+      document.getElementById("menu-unstake").innerText = texts[lang].menuUnstake;
+      document.getElementById("menu-claim").innerText = texts[lang].menuClaim;
+      document.getElementById("menu-inventory").innerText = texts[lang].menuInventory;
+      document.getElementById("menu-shop").innerText = texts[lang].menuShop;
+    }
+  </script>
+</body>
+</html>
